@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat en Vivo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Modal de bienvenida -->
+    <div id="welcomeModal" class="modal">
+        <div class="modal-content">
+            <h2>Bienvenido al Chat</h2>
+            <p>Ingresa tu nombre para comenzar:</p>
+            <input type="text" id="usernameInput" placeholder="Tu nombre" maxlength="20">
+            <button id="joinBtn">Unirse al Chat</button>
+        </div>
+    </div>
+
+    <!-- Contenedor principal del chat -->
+    <div id="chatContainer" class="chat-container hidden">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-info">
+                <h1>💬 Chat en Vivo</h1>
+                <span id="onlineCount" class="online-count">0 en línea</span>
+            </div>
+            <button id="toggleUsers" class="toggle-btn">👥</button>
+        </div>
+
+        <!-- Contenedor de mensajes y usuarios -->
+        <div class="main-content">
+            <!-- Panel de usuarios -->
+            <div id="usersPanel" class="users-panel">
+                <h3>Usuarios Conectados</h3>
+                <div id="usersList" class="users-list"></div>
+            </div>
+
+            <!-- Área de mensajes -->
+            <div class="messages-container">
+                <div id="messages" class="messages"></div>
+                
+                <!-- Indicador de escritura -->
+                <div id="typingIndicator" class="typing-indicator hidden">
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de envío -->
+        <form id="messageForm" class="message-form">
+            <input 
+                type="text" 
+                id="messageInput" 
+                placeholder="Escribe un mensaje..." 
+                autocomplete="off"
+                maxlength="500">
+            <button type="submit" id="sendBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M2 21L23 12L2 3V10L17 12L2 14V21Z" fill="currentColor"/>
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
